@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
-const code = ['matrix', 'rref', 'determinant', 'inverse', 'linear-system']
+const code = ['matrix', 'mebt', 'determinant', 'inverse', 'linear-system']
   .map(f => fs.readFileSync(path.join(__dirname, '../js', f + '.js'), 'utf8')).join('\n');
 eval(code + `
 const M = a => a.map(r => r.map(v => parseValue(v)));
