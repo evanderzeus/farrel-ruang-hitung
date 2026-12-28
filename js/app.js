@@ -2,7 +2,7 @@
 
 const MODULES = {
   rref: {
-    title: 'Reduksi matriks (RREF)',
+    title: 'Reduksi matriks (MEBT)',
     rows: 3, cols: 4, maxRows: 8, maxCols: 8, square: false,
     example: [[0, 2, 1, 4], [1, 1, 1, 6], [2, 1, -1, 1]]
   },
@@ -251,10 +251,10 @@ function stepsHTML(steps, garis) {
   return html;
 }
 
-// Menyusun tampilan hasil RREF.
+// Menyusun tampilan hasil MEBT.
 function rrefHTML(A, hasil) {
   let html = '<h3>Matriks awal</h3>' + matrixHTML(A);
-  html += '<h3>Hasil RREF</h3>' + matrixHTML(hasil.matrix);
+  html += '<h3>Hasil MEBT</h3>' + matrixHTML(hasil.matrix);
   html += '<p>Rank = ' + hasil.pivots.length + '</p>';
   html += stepsHTML(hasil.steps);
   return html;
