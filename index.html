@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyek Farrel : Ruang Hitung Aljabar Linear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigasi atas -->
+  <nav>
+    <strong>Proyek Farrel</strong>
+    <span>
+      <a href="#beranda">Halaman</a>
+      <a href="#tentang">Tentang aplikasi</a>
+    </span>
+  </nav>
+
+  <!-- Judul halaman -->
+  <header id="beranda">
+    <h1>Ruang Hitung Aljabar Linear</h1>
+    <p>Aplikasi untuk menghitung reduksi matriks, determinan, invers dan SPL.</p>
+    <a class="button primary" href="#menu">Mulai menghitung</a>
+  </header>
+  <main>
+
+    <!-- Empat menu utama -->
+    <div id="menu" class="menu">
+      <button data-module="rref">
+        <b>Reduksi matriks</b>
+        Proses OBE sampai menjadi MEBT
+      </button>
+
+      <button data-module="det">
+        <b>Determinan</b>
+        Menggunakan eliminasi Gauss
+      </button>
+
+      <button data-module="inv">
+        <b>Invers matriks</b>
+        Menggunakan metode [A | I]
+      </button>
+
+      <button data-module="spl">
+        <b>Sistem persamaan linear</b>
+        Hingga 4 persamaan, 5 variabel
+      </button>
+    </div>
+
+    <!-- Area input matriks -->
+    <section id="workspace">
+      <h2 id="title"></h2>
+
+      <!-- Ukuran matriks dan format angka -->
+      <div class="controls">
+        <span id="sizes"></span>
+        <label>
+          Format langkah
+          <select id="format">
+            <option value="fraction">Pecahan</option>
+            <option value="decimal">Desimal</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="grid" class="scroll"></div>
+      <p class="muted">Boleh bilangan bulat, desimal (2,5), atau pecahan (3/4). Kotak kosong bernilai 0.</p>
+      <div class="controls">
+        <button id="calculate" class="button primary">Hitung</button>
+        <button id="example" class="button">Isi contoh</button>
+        <button id="reset" class="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- Hasil dan langkah-langkah (diisi oleh app.js) -->
+    <section id="result" aria-live="polite"></section>
+
+    <!-- Tentang aplikasi -->
+    <section id="tentang">
+      <h2>Tentang aplikasi</h2>
+      <p>Proyek akhir Aljabar Linear yang menggunakan algoritma sendiri tanpa bantuan library.</p>
+    </section>
+  </main>
+
+  <!-- Identitas proyek -->
+  <footer>Farel Liesdia Putra - 140810250040<br>Proyek Akhir Aljabar Linear</footer>
+
+  <!-- File JavaScript (urutannya jangan diubah) -->
+  <script src="js/matrix.js"></script>
+  <script src="js/rref.js"></script>
+  <script src="js/determinant.js"></script>
+  <script src="js/inverse.js"></script>
+  <script src="js/linear-system.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

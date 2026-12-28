@@ -1,0 +1,37 @@
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const code = ['matrix', 'rref', 'determinant', 'inverse', 'linear-system']
+  .map(f => fs.readFileSync(path.join(__dirname, '../js', f + '.js'), 'utf8')).join('\n');
+eval(code + `
+const M = a => a.map(r => r.map(v => parseValue(v)));
+const S = m => m.map(r => r.map(toFraction).join(' ')).join(';');
+const det = a => toFraction(calculateDeterminant(M(a)).value);
+assert.equal(det([[-7]]), '-7');
+assert.equal(det([[1,2],[3,4]]), '-2');
+assert.equal(det([[0,1],[1,0]]), '-1');
+assert.equal(det([[1,2,3],[4,5,6],[7,8,9]]), '0');
+assert.equal(det([[0,2,1],[1,3,2],[2,1,4]]), '-5');
+assert.equal(det([['0,5',0],[0,'1/3']]), '1/6');
+assert.equal(det([['-.5']]), '-1/2');
+assert.equal(det([['-0.5']]), '-1/2');
+assert.equal(det([['-2,25']]), '-9/4');
+assert.equal(S(calculateRREF(M([[0,0],[0,5]])).matrix), '0 1;0 0');
+assert.equal(calculateRREF(identityMatrix(3)).steps.length, 0);
+assert.equal(S(calculateRREF(M([[1,2,3],[2,4,6]])).matrix), '1 2 3;0 0 0');
+assert.equal(S(calculateInverse(M([[4,7],[2,6]])).inverse), '3/5 -7/10;-1/5 2/5');
+assert.equal(calculateInverse(M([[1,2],[2,4]])).inverse, null);
+assert.equal(S(calculateInverse(M([[2,1,1],[1,3,2],[1,0,0]])).check), S(identityMatrix(3)));
+const solve = (a, b) => solveLinearSystem(M(a), b.map(v => parseValue(v)));
+const u = solve([[2,1,-1],[-3,-1,2],[-2,1,2]], [8,-11,-3]);
+assert.equal(u.type, 'unique');
+assert.deepEqual(u.solution.map(s => toFraction(s.constant)), ['2','3','-1']);
+assert.equal(solve([[1,1],[1,1]], [1,2]).type, 'none');
+const i = solve([[1,1]], [2]);
+assert.equal(i.type, 'infinite');
+assert.equal(formatExpression(i.solution[0]), '2 − r');
+const big = solve([[1,0,0,0,1],[0,1,0,0,2],[0,0,1,0,3],[0,0,0,1,4]], [1,2,3,4]);
+assert.deepEqual(big.solution.map(s => formatExpression(s)), ['1 − r','2 − (2)r','3 − (3)r','4 − (4)r','r']);
+assert.throws(() => parseValue('abc'));
+assert.throws(() => det([[999999999999,1],[1,999999999999]]), /terlalu besar/);
+assert.throws(() => parseValue('1/0'));
+console.log('Semua pengujian lulus');
+`);

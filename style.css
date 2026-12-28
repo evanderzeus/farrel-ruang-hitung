@@ -1,0 +1,202 @@
+/* ===== Warna utama ===== */
+:root {
+  --ink: #172a45;
+  --paper: #f3f6fa;
+  --card: #fff;
+  --line: #cfd9e6;
+  --blue: #2447b8;
+  --mark: #ffe08a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ===== Navigasi ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 5%;
+  background: var(--ink);
+  color: #fff;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 20px;
+}
+
+/* ===== Judul halaman ===== */
+header {
+  padding: 56px 5%;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/28px 28px, var(--card);
+}
+
+h1 {
+  font: 700 clamp(2rem,6vw,3.2rem)/1.15 Georgia, serif;
+  margin: 0;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  margin-top: 0;
+}
+
+/* ===== Isi halaman ===== */
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* ===== Empat kartu menu ===== */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 12px;
+}
+
+.menu button {
+  text-align: left;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu b {
+  display: block;
+}
+
+.menu button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: #eaf0ff;
+}
+
+/* ===== Tombol dan input ===== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+select, input {
+  font: inherit;
+  border: 1px solid var(--line);
+  padding: 6px;
+}
+
+.button {
+  display: inline-block;
+  font: inherit;
+  padding: 9px 20px;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #e09b00;
+  outline-offset: 2px;
+}
+
+/* ===== Matriks dengan kurung siku ===== */
+.scroll {
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.matrix {
+  border-collapse: collapse;
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  margin: 4px;
+  font-family: "Cambria Math", Georgia, serif;
+  background: linear-gradient(var(--ink),var(--ink)) top left/8px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom left/8px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) top right/8px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom right/8px 2px no-repeat;
+}
+
+.matrix td, .matrix th {
+  padding: 6px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matrix input {
+  width: 68px;
+  text-align: center;
+}
+
+.matrix .bar {
+  border-left: 2px dashed var(--blue);
+}
+
+/* ===== Hasil dan langkah-langkah ===== */
+.pivot {
+  background: var(--mark);
+}
+
+ol li {
+  margin-bottom: 16px;
+}
+
+.op {
+  margin: 0;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.answer {
+  font: 700 1.5rem Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: #596b85;
+  font-size: .9rem;
+}
+
+.error {
+  color: #a3152b;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  background: var(--ink);
+  color: #fff;
+}
+
